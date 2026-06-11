@@ -2,9 +2,23 @@ import { Link } from 'next-view-transitions'
 import Image from 'next/image'
 
 const LINKS = {
-  Company: [{ label: 'About', href: '/about' }, { label: 'How We Work', href: '/how-we-work' }],
-  Products: [{ label: 'All Products', href: '/products' }],
-  Library: [{ label: 'Blogs', href: '/library' }, { label: 'Research (soon)', href: '/library' }],
+  Products: [
+    { label: 'Butler AI', href: '/products/butler-ai' },
+    { label: 'PMS Lite', href: '/products/pms-lite' },
+    { label: 'SOYL Hub', href: '/products/soyl-hub' },
+    { label: 'AI Desk', href: '/products/ai-desk' },
+    { label: 'Pricing', href: '/pricing' },
+  ],
+  Company: [
+    { label: 'About', href: '/about' },
+    { label: 'How We Work', href: '/how-we-work' },
+    { label: 'Careers', href: '/careers' },
+  ],
+  Resources: [
+    { label: 'Library', href: '/library' },
+    { label: 'Roadmap', href: '/roadmap' },
+    { label: 'Security', href: '/security' },
+  ],
   Contact: [{ label: 'Get in Touch', href: '/contact' }],
 }
 
