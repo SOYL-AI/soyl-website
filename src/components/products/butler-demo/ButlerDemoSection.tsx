@@ -2,6 +2,7 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import FadeInUp from '@/components/motion/FadeInUp'
 import ButlerDemo from './ButlerDemo'
 import PMSScreenshotsPanel from './PMSScreenshotsPanel'
+import { BUTLER_CALL } from '@/lib/butler'
 
 export default function ButlerDemoSection() {
   return (
@@ -10,11 +11,25 @@ export default function ButlerDemoSection() {
         <FadeInUp>
           <SectionLabel>Live Demo</SectionLabel>
           <h2 className="font-heading font-bold text-3xl md:text-4xl text-soyl-white mt-2 mb-4">
-            Try Butler. No signup, no friction.
+            Try Butler now — no signup, no app, no friction.
           </h2>
-          <p className="text-graphite max-w-2xl mb-12 leading-relaxed">
-            Butler AI is in production at a real hotel right now. Below is the same voice + RAG pipeline our pilot guests interact with. Talk to it. See what a multi-agent hospitality system feels like.
+          <p className="text-graphite max-w-2xl mb-6 leading-relaxed">
+            Butler AI is live at a real hotel right now. Type or talk below — the same intelligence guests reach when they scan the QR code in their room. Or just call it and have a conversation.
           </p>
+
+          {/* Call the live butler */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-12">
+            <a
+              href={BUTLER_CALL.tel}
+              className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-mint/40 text-mint hover:bg-mint hover:text-obsidian transition-all duration-200 text-sm font-medium w-fit"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              Call Butler · {BUTLER_CALL.display}
+            </a>
+            <span className="text-graphite/60 text-xs">Dial in and speak to the AI butler directly — in your language.</span>
+          </div>
         </FadeInUp>
 
         {/* Mobile: chat first, screenshots second. Desktop: screenshots left (3/5), chat right (2/5). */}

@@ -16,16 +16,16 @@ export default function ProductsSection() {
           <FadeInUp><SectionLabel>OUR PRODUCTS</SectionLabel></FadeInUp>
           <FadeInUp>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-soyl-white mb-4">
-              Three products. One mission.
+              One belief. A growing ecosystem.
             </h2>
           </FadeInUp>
           <FadeInUp>
             <p className="text-graphite max-w-3xl mb-12">
-              Voice AI for the industries that serve people. Private intelligence for the homes that protect them. Software for the small moments that shape a life.
+              It starts with Butler AI — the guest layer running in real hotels today. Underneath it, PMS Lite runs the property; SOYL Hub brings the intelligence into the room; and AI Desk carries the same philosophy into personal life. Technology that adapts to people.
             </p>
           </FadeInUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {PRODUCTS.map(product => (
               <FadeInUp key={product.slug} className="h-full">
                 <motion.div

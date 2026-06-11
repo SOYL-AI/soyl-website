@@ -8,7 +8,7 @@ export default function CTAStripSection() {
           Want to talk?
         </h2>
         <p className="text-graphite mb-10 max-w-lg mx-auto">
-          Whether you run a hotel and want to pilot Butler AI, you&apos;re a developer interested in AI Dex, or you just want to say hi — we read every message.
+          Whether you run a hotel and want to pilot Butler AI, you&apos;re curious about SOYL Hub or AI Desk, or you just want to say hi — we read every message.
         </p>
         <Button href="/contact" variant="primary">
           Get in touch →
