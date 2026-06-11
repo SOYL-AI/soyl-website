@@ -1,71 +1,121 @@
 'use client'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Sphere, MeshDistortMaterial, Float } from '@react-three/drei'
-import { useRef } from 'react'
+import { useTexture } from '@react-three/drei'
+import { Suspense, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
-function AnimatedVisual() {
-  const outerRef = useRef<THREE.Mesh>(null)
-  const innerRef = useRef<THREE.Mesh>(null)
+// The brand mark as the hero: the SOYL AI logo sits as a glowing medallion with
+// fine mint orbital rings sweeping around it. Logo-forward, premium, in motion —
+// no generic wireframe AI orb.
 
-  // Fluid continuous rotation and mouse parallax
+const MINT = '#AFD0CC'
+
+function makeGlowTexture() {
+  const size = 256
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const ctx = c.getContext('2d')!
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  g.addColorStop(0, 'rgba(175,208,204,0.55)')
+  g.addColorStop(0.3, 'rgba(175,208,204,0.22)')
+  g.addColorStop(1, 'rgba(175,208,204,0)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, size, size)
+  return new THREE.CanvasTexture(c)
+}
+
+function LogoMark() {
+  const tex = useTexture('/images/logo.png')
+  const glow = useMemo(() => makeGlowTexture(), [])
+  const group = useRef<THREE.Group>(null)
+
   useFrame((state) => {
-    if (outerRef.current && innerRef.current) {
-      // Rotation logic
-      outerRef.current.rotation.x = state.clock.getElapsedTime() * 0.15
-      outerRef.current.rotation.y = state.clock.getElapsedTime() * 0.2
-      innerRef.current.rotation.x = state.clock.getElapsedTime() * -0.1
-      innerRef.current.rotation.y = state.clock.getElapsedTime() * -0.15
+    const t = state.clock.getElapsedTime()
+    if (!group.current) return
+    // Gentle dimensional sway + subtle pointer parallax; stays legible.
+    group.current.rotation.y = Math.sin(t * 0.3) * 0.26 + state.pointer.x * 0.15
+    group.current.rotation.x = Math.sin(t * 0.22) * 0.07 + state.pointer.y * 0.1
+  })
 
-      // Mouse parallax
-      const targetX = state.pointer.x * 0.4
-      const targetY = state.pointer.y * 0.4
-      outerRef.current.position.x += (targetX - outerRef.current.position.x) * 0.05
-      outerRef.current.position.y += (targetY - outerRef.current.position.y) * 0.05
-      
-      // Sync inner core to follow the outer mesh
-      innerRef.current.position.copy(outerRef.current.position)
+  return (
+    <group ref={group}>
+      {/* soft mint glow behind the mark */}
+      <sprite scale={[8, 8, 1]} position={[0, 0, -1]}>
+        <spriteMaterial map={glow} transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </sprite>
+      {/* dark backing disc so the full emblem reads as a medallion */}
+      <mesh position={[0, 0, -0.06]}>
+        <circleGeometry args={[1.95, 64]} />
+        <meshBasicMaterial color="#0b1318" transparent opacity={0.92} />
+      </mesh>
+      {/* mint rim */}
+      <mesh position={[0, 0, -0.05]}>
+        <ringGeometry args={[1.95, 2.03, 80]} />
+        <meshBasicMaterial color={MINT} transparent opacity={0.55} side={THREE.DoubleSide} />
+      </mesh>
+      {/* the logo */}
+      <mesh>
+        <planeGeometry args={[3.7, 3.7]} />
+        <meshBasicMaterial map={tex} transparent toneMapped={false} depthWrite={false} />
+      </mesh>
+    </group>
+  )
+}
+
+function OrbitRings() {
+  const r1 = useRef<THREE.Group>(null)
+  const r2 = useRef<THREE.Group>(null)
+  const r3 = useRef<THREE.Group>(null)
+
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime()
+    if (r1.current) {
+      r1.current.rotation.x = 1.15
+      r1.current.rotation.y = t * 0.25
+    }
+    if (r2.current) {
+      r2.current.rotation.x = 0.55
+      r2.current.rotation.z = 0.4
+      r2.current.rotation.y = -t * 0.18 + 1
+    }
+    if (r3.current) {
+      r3.current.rotation.x = 1.5
+      r3.current.rotation.y = t * 0.12 + 2
     }
   })
 
   return (
-    <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
-      {/* Outer morphing wireframe geometric network */}
-      <Sphere ref={outerRef} args={[1, 32, 32]} scale={2.2}>
-        <MeshDistortMaterial
-          color="#AFD0CC" // Mint
-          emissive="#AFD0CC"
-          emissiveIntensity={0.4}
-          attach="material"
-          distort={0.4}
-          speed={1.5}
-          wireframe={true}
-        />
-      </Sphere>
-
-      {/* Inner solid deep dark core */}
-      <Sphere ref={innerRef} args={[1, 32, 32]} scale={1.6}>
-        <meshStandardMaterial 
-          color="#030709" // Obsidian backdrop
-          roughness={0.3}
-          metalness={0.9}
-        />
-      </Sphere>
-    </Float>
+    <>
+      <group ref={r1}>
+        <mesh>
+          <torusGeometry args={[2.7, 0.008, 16, 140]} />
+          <meshBasicMaterial color={MINT} transparent opacity={0.4} />
+        </mesh>
+      </group>
+      <group ref={r2}>
+        <mesh>
+          <torusGeometry args={[3.1, 0.006, 16, 140]} />
+          <meshBasicMaterial color={MINT} transparent opacity={0.28} />
+        </mesh>
+      </group>
+      <group ref={r3}>
+        <mesh>
+          <torusGeometry args={[2.45, 0.006, 16, 140]} />
+          <meshBasicMaterial color={MINT} transparent opacity={0.3} />
+        </mesh>
+      </group>
+    </>
   )
 }
 
 export default function HeroVisual() {
   return (
     <div className="w-full h-full relative">
-      <Canvas camera={{ position: [0, 0, 13], fov: 45 }} className="w-full h-full">
-        {/* Soft immersive volumetric lighting */}
-        <ambientLight intensity={0.8} />
-        <directionalLight position={[10, 10, 5]} intensity={2.5} color="#AFD0CC" />
-        <directionalLight position={[-10, -10, -5]} intensity={1.5} />
-        <spotLight position={[0, 10, 0]} intensity={1} color="#AFD0CC" penumbra={1} />
-        
-        <AnimatedVisual />
+      <Canvas camera={{ position: [0, 0, 13], fov: 45 }} dpr={[1, 1.75]} className="w-full h-full">
+        <Suspense fallback={null}>
+          <LogoMark />
+        </Suspense>
+        <OrbitRings />
       </Canvas>
     </div>
   )
