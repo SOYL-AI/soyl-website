@@ -10,10 +10,10 @@ if (typeof window !== 'undefined') {
 }
 
 const TIMELINE = [
-  { year: 'Feb 2026', title: 'Founded', desc: 'SOYL AI Private Limited incorporated in Bengaluru by Ryan Gomez and Siddharth Priyatam. The bet: voice AI, hardware, and lifestyle software, all from one team.' },
-  { year: 'Q2 2026', title: 'Butler AI Pilot', desc: 'First Butler AI PMS deployed at a 30-room independent hotel. Sub-3-second voice latency on real production traffic.' },
-  { year: 'Q3 2026', title: 'AI Dex R&D', desc: 'Hardware prototyping begins on Jetson Orin. The bet: a personal AI appliance that costs less than a year of ChatGPT Plus and runs entirely in your home.' },
-  { year: 'Late 2026', title: 'Scaling the team', desc: 'Engineering, design, and operations teams expand. Lifestyle Apps suite enters early development. The roadmap clarifies — three products, one intelligence layer.' }
+  { year: 'Feb 2026', title: 'Founded', desc: 'SOYL AI Private Limited incorporated in Bengaluru by Ryan Gomez and Siddharth Priyatam. The bet: an ecosystem of products built on one idea — technology that adapts to people.' },
+  { year: 'Q2 2026', title: 'Butler AI Pilot', desc: 'Butler AI deployed at an independent hotel — QR concierge, voice, and operations on real production traffic.' },
+  { year: 'Q3 2026', title: 'SOYL Hub & AI Desk R&D', desc: 'Hardware prototyping begins on Jetson Orin — the in-room SOYL Hub, and AI Desk: a personal AI appliance that runs entirely in your home.' },
+  { year: 'Late 2026', title: 'Scaling the ecosystem', desc: 'PMS Lite and SOYL Hub take shape alongside Butler. The roadmap clarifies — one ecosystem, one intelligence layer.' }
 ]
 
 export default function TimelineSection() {

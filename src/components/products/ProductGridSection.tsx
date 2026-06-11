@@ -5,15 +5,19 @@ import { ArrowRight } from 'lucide-react'
 import { PRODUCTS, type Product } from '@/lib/products'
 import { ICON_MAP } from '@/lib/icons'
 import { staggerContainer, fadeInUp } from '@/lib/motion'
+import { cn } from '@/lib/utils'
 
 const ProductCard = ({ product }: { product: Product }) => {
   const prefersReduced = useReducedMotion()
 
   // Choose a main icon for the visual anchor orb based on the product
-  let MainIcon = ICON_MAP['Zap']
-  if (product.slug === 'butler-ai') MainIcon = ICON_MAP['Globe']
-  if (product.slug === 'ai-dex') MainIcon = ICON_MAP['Lock']
-  if (product.slug === 'lifestyle-apps') MainIcon = ICON_MAP['Heart']
+  const MAIN_ICON: Record<string, string> = {
+    'butler-ai': 'Globe',
+    'pms-lite': 'Zap',
+    'soyl-hub': 'Sparkles',
+    'ai-desk': 'Brain',
+  }
+  const MainIcon = ICON_MAP[MAIN_ICON[product.slug]] ?? ICON_MAP['Zap']
 
   return (
     <motion.div
@@ -67,23 +71,46 @@ const ProductCard = ({ product }: { product: Product }) => {
   )
 }
 
+const CATEGORY_META: { key: Product['category']; label: string; blurb: string }[] = [
+  { key: 'Hospitality', label: 'Hospitality', blurb: 'The stack that runs the stay — guest layer, operations, and the room itself.' },
+  { key: 'Future', label: 'Future', blurb: 'Where the philosophy is headed: personal intelligence you own.' },
+]
+
 export default function ProductGridSection() {
   const prefersReduced = useReducedMotion()
 
   return (
     <section className="bg-obsidian pt-24 md:pt-32 pb-32 relative z-10">
-      <div className="max-w-content mx-auto px-6 lg:px-16 w-full">
-        <motion.div
-          variants={prefersReduced ? undefined : staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8"
-        >
-          {PRODUCTS.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </motion.div>
+      <div className="max-w-content mx-auto px-6 lg:px-16 w-full flex flex-col gap-24">
+        {CATEGORY_META.map((cat) => {
+          const items = PRODUCTS.filter((p) => p.category === cat.key)
+          if (items.length === 0) return null
+          return (
+            <div key={cat.key}>
+              <div className="mb-10">
+                <p className="text-mint text-xs tracking-[0.22em] uppercase mb-3 flex items-center gap-3">
+                  {cat.label}
+                  <span className="w-10 h-px bg-mint opacity-40 inline-block" />
+                </p>
+                <p className="text-graphite max-w-2xl">{cat.blurb}</p>
+              </div>
+              <motion.div
+                variants={prefersReduced ? undefined : staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.1 }}
+                className={cn(
+                  'grid grid-cols-1 gap-8',
+                  items.length >= 3 ? 'lg:grid-cols-3' : items.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-1 lg:max-w-md',
+                )}
+              >
+                {items.map((product) => (
+                  <ProductCard key={product.slug} product={product} />
+                ))}
+              </motion.div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )
