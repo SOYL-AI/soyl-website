@@ -32,12 +32,14 @@ export default function ButlerDemoSection() {
           </div>
         </FadeInUp>
 
-        {/* Mobile: chat first, screenshots second. Desktop: screenshots left (3/5), chat right (2/5). */}
+        {/* Desktop: the 3 screenshots scroll on the left (3/5); the live demo
+            pins on the right (2/5) and stays in view as you scroll past them.
+            Mobile: chat first, screenshots below. */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
-          <div className="order-2 lg:order-1 lg:col-span-3 lg:sticky lg:top-24">
+          <div className="order-2 lg:order-1 lg:col-span-3">
             <PMSScreenshotsPanel />
           </div>
-          <div className="order-1 lg:order-2 lg:col-span-2">
+          <div className="order-1 lg:order-2 lg:col-span-2 lg:sticky lg:top-24 lg:self-start">
             <ButlerDemo />
           </div>
         </div>
