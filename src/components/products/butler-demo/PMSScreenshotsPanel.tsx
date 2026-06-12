@@ -1,5 +1,6 @@
 'use client'
 import { cn } from '@/lib/utils'
+import FadeInUp from '@/components/motion/FadeInUp'
 
 type Card = {
   caption: string
@@ -172,30 +173,29 @@ const CARDS: Card[] = [
 
 export default function PMSScreenshotsPanel() {
   return (
-    <div className="flex flex-col gap-6">
-      {CARDS.map(card => (
-        <div
-          key={card.caption}
-          className="bg-card-bg border border-mint/10 rounded-2xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.35)]"
-        >
-          {/* Mockup surface */}
-          <div className="relative aspect-[16/10] bg-obsidian/60 border-b border-mint/10">
-            {card.body}
-          </div>
+    <div className="flex flex-col gap-16 lg:gap-28">
+      {CARDS.map((card, i) => (
+        <FadeInUp key={card.caption} delay={i * 0.04}>
+          <div className="bg-card-bg border border-mint/10 rounded-2xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.35)]">
+            {/* Mockup surface */}
+            <div className="relative aspect-[16/10] bg-obsidian/60 border-b border-mint/10">
+              {card.body}
+            </div>
 
-          {/* Caption + title */}
-          <div className="p-5">
-            <span className="text-mint text-[10px] font-mono uppercase tracking-widest block mb-1.5">
-              {card.caption}
-            </span>
-            <h3 className="font-heading font-semibold text-base text-soyl-white mb-1">
-              {card.title}
-            </h3>
-            <p className="text-graphite text-xs leading-relaxed">
-              {card.description}
-            </p>
+            {/* Caption + title */}
+            <div className="p-5">
+              <span className="text-mint text-[10px] font-mono uppercase tracking-widest block mb-1.5">
+                {card.caption}
+              </span>
+              <h3 className="font-heading font-semibold text-base text-soyl-white mb-1">
+                {card.title}
+              </h3>
+              <p className="text-graphite text-xs leading-relaxed">
+                {card.description}
+              </p>
+            </div>
           </div>
-        </div>
+        </FadeInUp>
       ))}
     </div>
   )
