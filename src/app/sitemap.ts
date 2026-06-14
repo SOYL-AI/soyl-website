@@ -4,7 +4,7 @@ import { SITEMAP_QUERY } from '@/sanity/lib/queries'
 import { fallbackLibraryIndex } from '@/sanity/lib/fallback'
 import { PRODUCTS } from '@/lib/products'
 
-const SITE = 'https://soylai.com'
+const SITE = 'https://www.soylai.com'
 
 type SitemapPayload = {
   blogs: { slug: string; updated?: string }[]

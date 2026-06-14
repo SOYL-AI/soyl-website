@@ -5,6 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: '*', allow: '/', disallow: ['/studio/', '/api/'] },
     ],
-    sitemap: 'https://soylai.com/sitemap.xml',
+    sitemap: 'https://www.soylai.com/sitemap.xml',
   }
 }

@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'SOYL AI',
   legalName: 'SOYL AI Private Limited',
-  url: 'https://soylai.com',
+  url: 'https://www.soylai.com',
   tagline: 'Story Of Your Life',
   description:
     'SOYL AI (Story Of Your Life) builds Butler AI — the AI concierge hotel guests summon by scanning a QR code for room service, housekeeping, voice and more — alongside PMS Lite, SOYL Hub and AI Desk. Deep-tech AI, built in Bengaluru.',
