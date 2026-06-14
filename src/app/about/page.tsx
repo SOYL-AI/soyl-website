@@ -6,7 +6,12 @@ import ValuesSection from '@/components/about/ValuesSection'
 import TeamSection from '@/components/about/TeamSection'
 import CTAStripSection from '@/components/about/CTAStripSection'
 
-export const metadata: Metadata = { title: 'About' }
+export const metadata: Metadata = {
+  title: 'About SOYL AI',
+  description:
+    'SOYL AI — Story Of Your Life — is a deep-tech company in Bengaluru building Butler AI and an ecosystem of personalized AI. Meet the team and the belief that technology should adapt to people.',
+  alternates: { canonical: '/about' },
+}
 
 export default function AboutPage() {
   return (

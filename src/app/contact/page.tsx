@@ -3,9 +3,10 @@ import ContactHeroSection from '@/components/contact/ContactHeroSection'
 import ContactFormSection from '@/components/contact/ContactFormSection'
 import ContactInfoSection from '@/components/contact/ContactInfoSection'
 
-export const metadata: Metadata = { 
-  title: 'Contact Us | SOYL AI',
-  description: 'Get in touch with the SOYL AI intelligence integration team.' 
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Talk to SOYL AI — pilot Butler AI at your hotel, ask about PMS Lite, SOYL Hub or AI Desk, or just say hi.',
+  alternates: { canonical: '/contact' },
 }
 
 export default function ContactPage() {
