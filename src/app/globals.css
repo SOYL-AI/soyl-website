@@ -55,11 +55,15 @@
 html { scroll-behavior: smooth; }
 body {
   background-color: var(--color-obsidian);
+  background-image:
+    radial-gradient(circle at top left, rgba(175, 208, 204, 0.10), transparent 30%),
+    linear-gradient(180deg, #030709 0%, #061014 100%);
   color: var(--color-soyl-white);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
 /* Self-hosted fonts */
@@ -86,6 +90,14 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-mint);
   outline-offset: 2px;
+}
+
+/* === Reusable UI Surface === */
+.soft-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(175, 208, 204, 0.04));
+  border: 1px solid rgba(175, 208, 204, 0.12);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px rgba(2, 6, 8, 0.28);
 }
 
 /* === Hero Grid Overlay === */

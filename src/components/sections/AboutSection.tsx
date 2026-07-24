@@ -25,7 +25,7 @@ export default function AboutSection() {
             initial={prefersReduced ? {} : 'hidden'}
             whileInView={prefersReduced ? {} : 'visible'}
             viewport={{ once: true, margin: '-60px' }}
-            className="border-l-2 border-mint pl-6"
+            className="soft-panel rounded-[28px] p-8 md:p-10 border-l-2 border-mint/70"
           >
             <SectionLabel>OUR STORY</SectionLabel>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-soyl-white mb-6 leading-tight">
@@ -53,7 +53,7 @@ export default function AboutSection() {
             className="grid grid-cols-2 gap-4"
           >
             {STATS.map(stat => (
-              <div key={stat.label} className="bg-obsidian/50 border border-mint/10 rounded-xl p-6 hover:border-mint/30 transition-colors">
+              <div key={stat.label} className="bg-obsidian/70 border border-mint/10 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-mint/30 hover:bg-mint/5">
                 <p className="font-display text-soyl-white text-4xl font-bold mb-1">
                   <AnimatedCounter target={stat.target} suffix={stat.suffix} />
                 </p>

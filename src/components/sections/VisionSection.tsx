@@ -1,128 +1,214 @@
 'use client'
-import { useEffect, useRef } from 'react'
+
 import dynamic from 'next/dynamic'
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useMotionValueEvent,
-  useReducedMotion,
-  type MotionValue,
-} from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import Link from 'next/link'
 
-// WebGL strictly client-side to avoid R3F hydration mismatch.
-const LifeConstellation = dynamic(() => import('./LifeConstellation'), { ssr: false })
+const LifeConstellation = dynamic(() => import('./LifeConstellation'), {
+  ssr: false,
+})
 
-const PHASES = [
+const FEATURES = [
   {
-    eyebrow: 'The belief',
-    line: 'Every life is made of moments.',
-    sub: 'Messages. Preferences. Conversations. Services. Each one a fragment of context.',
+    title: 'Contextual Memory',
+    desc: 'Remembers preferences and prior interactions so every experience feels familiar and effortless.',
+    icon: (
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 2v8"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M6.5 11a5.5 5.5 0 0011 0"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
   },
   {
-    eyebrow: 'The pattern',
-    line: 'Intelligence is what connects them.',
-    sub: 'When context accumulates and continuity holds, software stops guessing — and starts understanding.',
+    title: 'Voice-first Experience',
+    desc: 'Natural voice interactions that reduce friction for guests and staff alike.',
+    icon: (
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 1v11"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M8 21h8"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
   },
   {
-    eyebrow: 'The first chapter',
-    line: 'One pathway becomes Butler AI.',
-    sub: 'The same philosophy, made real in the place people are served most: the hotel.',
+    title: 'Privacy-first Design',
+    desc: 'On-property intelligence that respects data ownership and keeps private information local.',
+    icon: (
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          x="3"
+          y="7"
+          width="18"
+          height="11"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M8 7V5a4 4 0 018 0v2"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
   },
 ]
 
-// Clamp to [0,1] — scroll-linked transforms become WAAPI keyframe offsets,
-// which must stay within [0,1] and non-decreasing.
-const c01 = (v: number) => Math.min(1, Math.max(0, v))
-
-function PhaseText({
-  progress,
-  index,
-  total,
-}: {
-  progress: MotionValue<number>
-  index: number
-  total: number
-}) {
-  const seg = 1 / total
-  // Four in-range, strictly-increasing offsets: fade-in, hold start, hold end, fade-out.
-  const a = c01(index * seg - 0.04)
-  const b = c01(index * seg + 0.05)
-  const cc = c01((index + 1) * seg - 0.05)
-  const d = c01((index + 1) * seg + 0.04)
-  const opacity = useTransform(progress, [a, b, cc, d], [0, 1, 1, 0])
-  const y = useTransform(progress, [a, b], [28, 0])
-
-  return (
-    <motion.div
-      style={{ opacity, y }}
-      className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none"
-    >
-      <p className="text-mint text-xs tracking-[0.28em] uppercase mb-5">{PHASES[index].eyebrow}</p>
-      <h2 className="font-display font-bold text-soyl-white leading-[1.05] max-w-3xl" style={{ fontSize: 'clamp(34px, 5.2vw, 68px)' }}>
-        {PHASES[index].line}
-      </h2>
-      <p className="text-graphite max-w-xl mt-6 text-base md:text-lg leading-relaxed">
-        {PHASES[index].sub}
-      </p>
-    </motion.div>
-  )
-}
-
 export default function VisionSection() {
   const prefersReduced = useReducedMotion()
-  const sectionRef = useRef<HTMLElement>(null)
-  const scrollRef = useRef(0)
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end end'],
-  })
-
-  // Feed scroll progress into the WebGL scene via a mutable ref (no re-render).
-  useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    scrollRef.current = v
-  })
-
-  // Reduced motion: hold the scene at a calm, established frame.
-  useEffect(() => {
-    if (prefersReduced) scrollRef.current = 0.6
-  }, [prefersReduced])
-
-  // Reduced motion: a single calm, static frame — no scroll choreography.
-  if (prefersReduced) {
-    return (
-      <section className="bg-obsidian relative overflow-hidden py-24 md:py-32 border-b border-mint/5">
-        <div className="absolute inset-0 opacity-70">
-          <LifeConstellation scrollRef={scrollRef} />
-        </div>
-        <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-          <p className="text-mint text-xs tracking-[0.28em] uppercase mb-5">The belief</p>
-          <h2 className="font-display font-bold text-soyl-white leading-[1.05]" style={{ fontSize: 'clamp(34px, 5vw, 64px)' }}>
-            Intelligence that becomes part of the story.
-          </h2>
-          <p className="text-graphite max-w-xl mx-auto mt-6 text-lg leading-relaxed">
-            SOYL AI builds personalized intelligence that understands context and remembers — and Butler AI is its first chapter.
-          </p>
-        </div>
-      </section>
-    )
-  }
 
   return (
-    <section ref={sectionRef} className="bg-obsidian relative" style={{ height: '320vh' }}>
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* WebGL constellation */}
-        <div className="absolute inset-0">
-          <LifeConstellation scrollRef={scrollRef} />
-        </div>
-        {/* Radial vignette to seat the text */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(3,7,9,0.78)_85%)] pointer-events-none" />
-        {/* Crossfading narrative */}
-        {PHASES.map((_, i) => (
-          <PhaseText key={i} progress={scrollYProgress} index={i} total={PHASES.length} />
-        ))}
+    <section className="relative overflow-hidden bg-gradient-to-b from-obsidian/60 via-obsidian to-true-black">
+      {/* Animated Background */}
+      <div className="absolute inset-0 pointer-events-none opacity-60">
+        <LifeConstellation />
       </div>
+
+      {/* Content */}
+      <div className="relative z-10 mx-auto max-w-content px-6 py-24 md:py-36 lg:px-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left */}
+          <div className="lg:col-span-7">
+            <p className="mb-4 text-xs uppercase tracking-[0.28em] text-mint">
+              The belief
+            </p>
+
+            <motion.h2
+              initial={
+                prefersReduced
+                  ? false
+                  : {
+                      opacity: 0,
+                      y: 18,
+                    }
+              }
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mb-6 font-display font-bold leading-[1.02] text-soyl-white"
+              style={{
+                fontSize: 'clamp(40px,6.8vw,84px)',
+              }}
+            >
+              Intelligence,
+              <br />
+              designed to feel human.
+            </motion.h2>
+
+            <p className="mb-8 max-w-2xl text-lg leading-relaxed text-graphite md:text-xl">
+              SOYL AI weaves memory, voice, and privacy into products that feel
+              natural to use—from the guest&apos;s request to staff workflows.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/products/butler-ai#try-butler"
+                className="inline-flex items-center gap-2 rounded-full border border-mint/70 bg-mint/10 px-7 py-3 text-sm font-medium uppercase tracking-[0.12em] text-mint transition-all duration-300 hover:bg-mint hover:text-obsidian"
+              >
+                Try Butler →
+              </Link>
+
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-7 py-3 text-sm font-medium uppercase tracking-[0.12em] text-soyl-white transition-all duration-300 hover:border-mint/70 hover:text-mint"
+              >
+                Explore Products →
+              </Link>
+            </div>
+          </div>
+
+          {/* Right */}
+          <div className="lg:col-span-5">
+            <div className="grid gap-4">
+              {FEATURES.map((feature, index) => (
+                <motion.div
+                  key={feature.title}
+                  initial={
+                    prefersReduced
+                      ? false
+                      : {
+                          opacity: 0,
+                          x: 24,
+                        }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                  }}
+                  viewport={{ once: true }}
+                  transition={{
+                    delay: index * 0.1,
+                    duration: 0.45,
+                  }}
+                  className="flex items-start gap-4 rounded-2xl bg-white/5 p-6 backdrop-blur-sm"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-mint/10 text-mint">
+                    {feature.icon}
+                  </div>
+
+                  <div>
+                    <h4 className="mb-1 text-lg font-semibold text-soyl-white">
+                      {feature.title}
+                    </h4>
+
+                    <p className="text-sm leading-relaxed text-graphite">
+                      {feature.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-true-black/30" />
     </section>
   )
 }

@@ -1,4 +1,5 @@
 import HeroSection      from '@/components/sections/HeroSection'
+import SplineHeroSection from '@/components/sections/SplineHeroSection'
 import VisionSection    from '@/components/sections/VisionSection'
 import AboutSection     from '@/components/sections/AboutSection'
 import ProductsSection  from '@/components/sections/ProductsSection'
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <SplineHeroSection />
       <VisionSection />
       <SectionDivider />
       <AboutSection />

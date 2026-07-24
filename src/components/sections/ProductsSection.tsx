@@ -31,10 +31,9 @@ export default function ProductsSection() {
                 <motion.div
                   whileHover={prefersReduced ? {} : { y: -6, borderColor: 'rgba(175,208,204,0.4)' }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                  className="group relative bg-card-bg border border-mint/12 rounded-xl p-8 flex flex-col gap-6 h-full overflow-hidden"
+                  className="group relative bg-gradient-to-br from-card-bg via-[#0b1316] to-[#06090b] border border-mint/10 rounded-[24px] p-8 flex flex-col gap-6 h-full overflow-hidden shadow-[0_20px_45px_rgba(2,6,8,0.28)]"
                 >
-                  {/* Mint gradient flood on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-mint/8 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(175,208,204,0.12),transparent_45%)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                   <div className="relative z-10 flex flex-col gap-6 h-full">
                     <div className="flex flex-col gap-2">
